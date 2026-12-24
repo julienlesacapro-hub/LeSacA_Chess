@@ -34,7 +34,7 @@ npm run hors-ligne     # à lancer après toute modification : met à jour sw.js
 ## Limites connues
 
 - Les explications viennent de motifs détectés par le programme. Quand aucun n’est reconnu, l’application le dit et montre la suite calculée.
-- Les niveaux 6 à 9 reprennent le réglage `UCI_Elo` de Stockfish, étalonné contre d’autres programmes et non contre des humains, avec un réseau plus grand que celui utilisé ici. Les niveaux 1 à 5 n’ont pas d’Elo mesuré.
+- Les niveaux 6 à 9 reprennent le réglage `UCI_Elo` de Stockfish, étalonné contre d’autres programmes et non contre des humains, avec un réseau plus grand que celui utilisé ici. Les niveaux 1 à 5 sont propres à l’application et n’ont pas d’Elo.
 - La difficulté des problèmes est estimée automatiquement.
 
 ## Licences tierces

@@ -57,9 +57,10 @@ export class Moteur {
 }
 
 /**
- * Niveaux 1 à 5 : sous le minimum de Stockfish (UCI_Elo 1320), donc affaiblissement maison :
- * le moteur note tous les coups à faible profondeur puis tire au sort, `t` réglant la dispersion
- * (en centipions) et `d` la part d'inattention. Niveaux 6 à 9 : UCI_Elo. Niveau 10 : pleine force.
+ * Niveaux 1 à 5 : affaiblissement maison. Le moteur note les coups à faible profondeur puis tire au sort,
+ * `t` réglant la dispersion (en centipions) et `d` la part d'inattention. Niveaux 6 à 9 : UCI_Elo.
+ * Niveau 10 : pleine force. L'ordre a été mesuré avec outils/tournoi-niveaux.mjs (UCI_Elo 1320 perdait
+ * contre le niveau 5, d'où un départ à 1700). Ces valeurs ne sont pas des classements humains.
  */
 export const NIVEAUX = [
   { id: 1, nom: 'Premiers pas', t: 260, d: .35, prof: 2, note: 'Laisse souvent des pièces en prise.' },
@@ -67,10 +68,10 @@ export const NIVEAUX = [
   { id: 3, nom: 'Débutant confirmé', t: 105, d: .085, prof: 4, note: 'Prend ce qui traîne, se trompe encore souvent.' },
   { id: 4, nom: 'Joueur occasionnel', t: 80, d: .055, prof: 4, note: 'Quelques gaffes par partie.' },
   { id: 5, nom: 'Joueur régulier', t: 58, d: .03, prof: 5, note: 'Peu de grosses fautes, des imprécisions.' },
-  { id: 6, nom: 'Joueur de club', elo: 1320, note: 'Réglage Stockfish « Elo 1320 ».' },
-  { id: 7, nom: 'Bon joueur de club', elo: 1600, note: 'Réglage Stockfish « Elo 1600 ».' },
-  { id: 8, nom: 'Fort joueur', elo: 1900, note: 'Réglage Stockfish « Elo 1900 ».' },
-  { id: 9, nom: 'Expert', elo: 2300, note: 'Réglage Stockfish « Elo 2300 ».' },
+  { id: 6, nom: 'Joueur de club', elo: 1700, note: 'Réglage Stockfish « Elo 1700 ».' },
+  { id: 7, nom: 'Bon joueur de club', elo: 1900, note: 'Réglage Stockfish « Elo 1900 ».' },
+  { id: 8, nom: 'Fort joueur', elo: 2150, note: 'Réglage Stockfish « Elo 2150 ».' },
+  { id: 9, nom: 'Expert', elo: 2450, note: 'Réglage Stockfish « Elo 2450 ».' },
   { id: 10, nom: 'Moteur sans frein', note: 'Aucun humain ne le bat : utile pour vérifier une idée.' },
 ];
 
