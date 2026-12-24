@@ -11,6 +11,7 @@ body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.5 "Alegreya 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 h1,h2{font-family:Alegreya,Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}
 h1{font-size:clamp(32px,5vw,44px)}h1.petit{font-size:28px;margin-bottom:10px}h2{font-size:23px;margin:28px 0 8px}
+.enseigne{display:flex;align-items:center;gap:10px}.enseigne img{flex:none;margin:-4px 0}
 p{margin:0 0 10px}a{color:var(--lien);text-underline-offset:3px}
 .sous,.note{color:var(--doux);font-size:16px}
 /* navigation */

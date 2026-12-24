@@ -18,7 +18,7 @@ export function accueil(v) {
     S.encours ? { h: 'partie', t: 'Reprendre la partie', s: Math.ceil(S.encours.coups.length / 2) + ' coups joués' } : { h: 'jouer', t: 'Jouer avec le coach', s: 'Chaque coup est expliqué' },
     !d && { h: 'entrainement', t: 'S’entraîner', s: 'Tactique, ouvertures, finales' },
   ].filter(Boolean).slice(0, 4);
-  v.innerHTML = `<h1>LeSacA Échecs</h1><div class="plateau accueil"><div class="zone"><div></div></div><div class="cote">
+  v.innerHTML = `<h1 class="enseigne"><img src="icones/logo-160.png" alt="" width="64" height="64">LeSacA Chess</h1><div class="plateau accueil"><div class="zone"><div></div></div><div class="cote">
     <h2>Problème du jour</h2><div class="texte"><p class="consigne">${p.f.split(' ')[1] === 'w' ? 'Les Blancs' : 'Les Noirs'} jouent et ${p.t.some(t => t.startsWith('mat-en-')) ? 'matent en ' + p.t.find(t => t.startsWith('mat-en-')).slice(7) : 'gagnent du matériel'}.${fait ? ' Déjà résolu, tu peux le refaire.' : ''}</p></div><div class="info" aria-live="polite"></div><div class="actions"><button data-a="ind">Indice</button></div>
     <h2>Ta séance</h2><ol class="etapes">${etapes.map(e => `<li><a href="#${e.h}"><b>${e.t}</b><span>${e.s}</span></a></li>`).join('')}</ol>${neuf ? '<p class="note">Tu connais déjà les règles ? Commence par <a href="#lecon-valeur">Les bons réflexes</a>.</p>' : ''}
     <p class="note"><a href="#progres">Voir mes progrès</a></p></div></div>`;

@@ -1,4 +1,6 @@
-# LeSacA Échecs
+# LeSacA Chess
+
+<img src="icones/icone-192.png" width="96" align="right" alt="Logo : un sac en cuir d’où sort un cavalier d’échecs">
 
 Application en français pour apprendre les échecs, sur téléphone, tablette et ordinateur. Elle fonctionne hors ligne une fois ouverte et s’installe depuis le navigateur.
 
@@ -20,6 +22,7 @@ Il n’y a rien à compiler. Une fois ces fichiers sur `main` : dépôt GitHub �
 npm start              # serveur local sur http://localhost:8080
 npm test               # vérifie contenu et logique avec Stockfish
 npm run hors-ligne     # à lancer après toute modification : met à jour sw.js
+node outils/logo.mjs    # redessine le logo et les icônes (avec Playwright)
 ```
 
 | Dossier | Rôle |
