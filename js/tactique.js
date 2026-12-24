@@ -167,7 +167,7 @@ export function idees(fen, coup) {
   if (m.piece === 'k' && ph === 'finale' && Math.abs(x - 3.5) + Math.abs(y - 3.5) < Math.abs(xy(m.from)[0] - 3.5) + Math.abs(xy(m.from)[1] - 3.5)) l.push('En finale, le roi devient une pièce active : il va vers le centre.');
   const sauve = enPrise(fen, c), reste = enPrise(ap.fen(), c);
   const s = sauve.find(p => !(reste.some(q => q.s === p.s || (p.s === m.from && q.s === m.to))));
-  if (s) l.push(s.s === m.from ? `${maj(le(s.type))} était ${accord(s.type, 'menacé')} en ${s.s} et se met en sécurité.` : `Le coup protège ${le(s.type)} ${s.s}, qui était ${accord(s.type, 'menacé')}.`);
+  if (s && !(m.captured && s.s === m.from)) l.push(s.s === m.from ? `${maj(le(s.type))} était ${accord(s.type, 'menacé')} en ${s.s} et se met en sécurité.` : `Le coup protège ${le(s.type)} ${s.s}, qui était ${accord(s.type, 'menacé')}.`);
   if (!ap.isGameOver() && !ap.isCheck()) {
     const mm = matsEnUn(ap.fen(), c);
     if (mm.length) l.unshift(`Menace : mat au coup suivant par ${sanFr(mm[0].san)}.`);

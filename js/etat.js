@@ -26,7 +26,7 @@ export function fusionner(a, b) {
   return r;
 }
 export function importer(txt) { const x = JSON.parse(txt); if (x?.v !== 1 || typeof x.lecons !== 'object') throw new Error('format'); S = fusionner(S, x); garder(); prevenir(); }
-export function effacer() { S = vide(); garder(); prevenir(); }
+export function effacer() { remplace = true; S = vide(); garder(); prevenir(); }
 const prevenir = () => ecouteurs.forEach(f => f());
 
 /* Répétition espacée : cinq boîtes, intervalles croissants (choix de conception). */
@@ -38,8 +38,22 @@ export const dues = () => Object.entries(S.rev).filter(([, r]) => !r.fini && r.d
 
 /* Synchronisation entre appareils (claude.ai uniquement). */
 export let synchro = 'locale';
+let remplace = false; // vrai après « Tout effacer » : on écrase au lieu de fusionner
+/** Intègre la version distante ; renvoie vrai si elle apporte quelque chose. */
+function integrer(snap) {
+  if (!snap.exists) return false;
+  let x; try { x = JSON.parse(snap.data().json); } catch { return false; }
+  const av = JSON.stringify(S); S = { ...fusionner(S, x), encours: S.encours };
+  if (JSON.stringify(S) === av) return false;
+  try { localStorage.setItem(CLE, JSON.stringify(S)); } catch { /* stockage indisponible */ }
+  return true;
+}
 async function envoyer() {
-  try { const { encours, ...x } = S; await distant.set({ json: JSON.stringify(x) }); synchro = 'compte'; } catch { synchro = 'locale'; }
+  try {
+    if (!remplace) { const s = await distant.get(); if (!s.metadata?.fromCache) integrer(s); }
+    remplace = false; const { encours, ...x } = S;
+    await distant.set({ json: JSON.stringify(x) }); synchro = 'compte';
+  } catch { synchro = 'locale'; }
 }
 export async function connecter() {
   if (!window.claude?.use) return;
@@ -47,9 +61,8 @@ export async function connecter() {
     const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
     if (!db || !user) return;
     const doc = db.doc(`data/users/${await user.id()}/progression`);
-    const lire = s => { if (s.exists) { try { const x = JSON.parse(s.data().json), av = JSON.stringify(S); S = { ...fusionner(S, x), encours: S.encours }; if (JSON.stringify(S) !== av) { try { localStorage.setItem(CLE, JSON.stringify(S)); } catch { /* */ } prevenir(); } } catch { /* document illisible : on garde le local */ } } };
-    const s = await doc.get(); lire(s);
-    if (s.metadata?.fromCache) return;
+    const s = await doc.get(); if (s.metadata?.fromCache) return;
+    integrer(s);
     distant = doc; synchro = 'compte'; envoyer(); prevenir();
   } catch { /* reste en local */ }
 }

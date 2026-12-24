@@ -64,9 +64,9 @@ export class Moteur {
 export const NIVEAUX = [
   { id: 1, nom: 'Premiers pas', t: 260, d: .35, prof: 2, note: 'Laisse souvent des pièces en prise.' },
   { id: 2, nom: 'Débutant', t: 170, d: .18, prof: 3, note: 'Voit les captures simples, oublie beaucoup de menaces.' },
-  { id: 3, nom: 'Débutant confirmé', t: 110, d: .09, prof: 4, note: 'Prend ce qui traîne, se trompe encore souvent.' },
-  { id: 4, nom: 'Joueur occasionnel', t: 70, d: .04, prof: 5, note: 'Quelques gaffes par partie.' },
-  { id: 5, nom: 'Joueur régulier', t: 42, d: .015, prof: 6, note: 'Peu de grosses fautes, des imprécisions.' },
+  { id: 3, nom: 'Débutant confirmé', t: 105, d: .085, prof: 4, note: 'Prend ce qui traîne, se trompe encore souvent.' },
+  { id: 4, nom: 'Joueur occasionnel', t: 80, d: .055, prof: 4, note: 'Quelques gaffes par partie.' },
+  { id: 5, nom: 'Joueur régulier', t: 58, d: .03, prof: 5, note: 'Peu de grosses fautes, des imprécisions.' },
   { id: 6, nom: 'Joueur de club', elo: 1320, note: 'Réglage Stockfish « Elo 1320 ».' },
   { id: 7, nom: 'Bon joueur de club', elo: 1600, note: 'Réglage Stockfish « Elo 1600 ».' },
   { id: 8, nom: 'Fort joueur', elo: 1900, note: 'Réglage Stockfish « Elo 1900 ».' },
@@ -78,7 +78,7 @@ export const NIVEAUX = [
 export async function coupNiveau(moteur, fen, id, hasard = Math.random) {
   const n = NIVEAUX[id - 1];
   await moteur.oublier();
-  if (n.elo) return (await moteur.analyser(fen, { prof: 0, temps: 350, elo: n.elo })).choix;
+  if (n.elo) return (await moteur.analyser(fen, { prof: 0, temps: n.temps || 350, elo: n.elo })).choix;
   if (!n.t) return (await moteur.analyser(fen, { prof: 18, temps: 1200 })).choix;
   const coups = new Chess(fen, { skipValidation: true })._moves();
   const v = await moteur.analyser(fen, { prof: n.prof, n: Math.min(coups.length, 60) });
