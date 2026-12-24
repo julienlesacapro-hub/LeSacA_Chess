@@ -1,11 +1,14 @@
 // Fichier généré par outils/hors-ligne.mjs : ne pas modifier à la main.
-const VERSION = 'echecs-87cb4a6accef';
+const VERSION = 'echecs-76d5a73bee74';
 const FICHIERS = [
  "./",
  "css/style.css",
  "icones/icone-180.png",
  "icones/icone-192.png",
+ "icones/icone-32.png",
  "icones/icone-512.png",
+ "icones/logo-160.png",
+ "icones/masque-512.png",
  "index.html",
  "js/app.js",
  "js/commun.js",
