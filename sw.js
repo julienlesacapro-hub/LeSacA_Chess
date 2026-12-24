@@ -1,5 +1,5 @@
 // Fichier généré par outils/hors-ligne.mjs : ne pas modifier à la main.
-const VERSION = 'echecs-548d6513f1e8';
+const VERSION = 'echecs-87cb4a6accef';
 const FICHIERS = [
  "./",
  "css/style.css",
