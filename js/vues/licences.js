@@ -21,7 +21,7 @@ export const COMPOSANTS = [
 ];
 
 export function licences(v) {
-  v.innerHTML = `<a class="retour" href="#progres">Mes progrès</a><header class="tete"><h1>Licences</h1><p>LeSacA Chess s’appuie sur le travail d’autres personnes. Voici ce qui est utilisé, par qui et à quelles conditions. Les textes de licence s’ouvrent aussi hors ligne.</p></header>
+  v.innerHTML = `<a class="retour" href="#progres">Mes progrès</a><header class="tete"><h1>Licences</h1><p>LeSacA Chess s’appuie sur le travail d’autres personnes. Voici ce qui est utilisé, par qui et à quelles conditions.${window.claude ? '' : ' Les textes de licence s’ouvrent aussi hors ligne.'}</p></header>
   ${COMPOSANTS.map(c => `<section class="licence"><h2>${c.nom}</h2><p>${c.role} <b>${c.licence}</b></p><p>${c.auteurs}</p><p>${c.modif}</p>${c.note ? `<p>${c.note}</p>` : ''}
     <ul>${c.liens.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join('')}</ul>
     ${c.textes.map(([t, f]) => `<details data-f="${f}"><summary>${t}</summary><pre tabindex="0" lang="en">Chargement…</pre></details>`).join('')}</section>`).join('')}
