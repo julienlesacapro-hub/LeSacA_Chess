@@ -1,7 +1,7 @@
 // Régénère sw.js : liste des fichiers mis en cache et version dérivée de leur contenu.
 import fs from 'node:fs'; import path from 'node:path'; import { createHash } from 'node:crypto';
 const R = new URL('..', import.meta.url).pathname;
-export const fichiers = () => ['index.html', 'manifest.webmanifest', ...['css', 'js', 'vendor', 'icones'].flatMap(d => fs.readdirSync(R + d, { recursive: true, withFileTypes: true }).filter(f => f.isFile() && !/LICENCE|package\.json/.test(f.name)).map(f => path.relative(R, path.join(f.parentPath, f.name))))].sort();
+export const fichiers = () => ['index.html', 'manifest.webmanifest', ...['css', 'js', 'vendor', 'icones'].flatMap(d => fs.readdirSync(R + d, { recursive: true, withFileTypes: true }).filter(f => f.isFile() && !/package\.json/.test(f.name)).map(f => path.relative(R, path.join(f.parentPath, f.name))))].sort();
 export function contenu() {
   const l = fichiers(), v = createHash('sha256'); l.forEach(f => v.update(f).update(fs.readFileSync(R + f)));
   return `// Fichier généré par outils/hors-ligne.mjs : ne pas modifier à la main.

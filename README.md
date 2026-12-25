@@ -42,9 +42,11 @@ node outils/logo.mjs    # redessine le logo et les icônes (avec Playwright)
 
 ## Licences tierces
 
+Le détail (auteurs, modifications, textes complets) est dans l’application : **Mes progrès → Licences et logiciels utilisés**. Les textes sont aussi dans `vendor/`.
+
 | Composant | Licence |
 | --- | --- |
-| [Stockfish.js 19](https://github.com/nmrugg/stockfish.js) (`vendor/stockfish`) | GPL v3 |
+| [Stockfish.js 19.0.2](https://github.com/nmrugg/stockfish.js/tree/v19.0.2) (`vendor/stockfish`), code source de la version exacte à cette adresse | GPL v3 |
 | [chess.js 1.4.0](https://github.com/jhlywa/chess.js) (`vendor/chess.js`) | BSD 2 clauses |
 | Pièces de Cburnett et Rfc1394, adaptées pour [cm-chessboard](https://github.com/shaack/cm-chessboard) (`js/donnees/pieces.js`) | CC BY-SA 3.0 |
 | Polices Alegreya et Alegreya Sans (`vendor/polices`) | OFL 1.1 |
