@@ -1,5 +1,5 @@
 // Fichier généré par outils/hors-ligne.mjs : ne pas modifier à la main.
-const VERSION = 'echecs-76d5a73bee74';
+const VERSION = 'echecs-80530345f815';
 const FICHIERS = [
  "./",
  "css/style.css",
@@ -28,11 +28,17 @@ const FICHIERS = [
  "js/vues/apprendre.js",
  "js/vues/entrainement.js",
  "js/vues/jouer.js",
+ "js/vues/licences.js",
  "manifest.webmanifest",
+ "vendor/LICENCE-chess.js.txt",
  "vendor/chess.js",
+ "vendor/pieces/LICENCE-CC-BY-SA-3.0.txt",
+ "vendor/polices/LICENCE-OFL-Sans.txt",
+ "vendor/polices/LICENCE-OFL.txt",
  "vendor/polices/alegreya-latin-700-normal.woff2",
  "vendor/polices/alegreya-sans-latin-400-normal.woff2",
  "vendor/polices/alegreya-sans-latin-700-normal.woff2",
+ "vendor/stockfish/LICENCE-GPL3.txt",
  "vendor/stockfish/stockfish-19-lite-single.js",
  "vendor/stockfish/stockfish-19-lite-single.wasm"
 ];

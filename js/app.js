@@ -3,12 +3,13 @@ import { apprendre, lecon } from './vues/apprendre.js';
 import { preparer, partie, finale } from './vues/jouer.js';
 import { menu, tactique, revisions, ouvertures, ouverture, finales, coordonnees } from './vues/entrainement.js';
 import { analyses, analyse } from './vues/analyse.js';
+import { licences } from './vues/licences.js';
 import { connecter, surMaj } from './etat.js';
 import { piece } from './echiquier.js';
 
 const NAV = [['accueil', 'Accueil', 'k'], ['apprendre', 'Leçons', 'b'], ['jouer', 'Jouer', 'n'], ['entrainement', 'S’entraîner', 'r'], ['analyse', 'Analyser', 'q']];
 const VUES = {
-  accueil: [accueil, 0], progres: [progres, 0], apprendre: [apprendre, 1], jouer: [preparer, 2], partie: [v => partie(v), 2], entrainement: [menu, 3], tactique: [tactique, 3], revisions: [revisions, 3],
+  accueil: [accueil, 0], progres: [progres, 0], licences: [licences, 0], apprendre: [apprendre, 1], jouer: [preparer, 2], partie: [v => partie(v), 2], entrainement: [menu, 3], tactique: [tactique, 3], revisions: [revisions, 3],
   ouvertures: [ouvertures, 3], finales: [finales, 3], coordonnees: [coordonnees, 3], analyse: [analyses, 4],
 };
 const PREF = [['lecon-', lecon, 1], ['ouverture-', ouverture, 3], ['finale-', finale, 3], ['analyse-', analyse, 4]];
